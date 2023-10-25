@@ -1,4 +1,5 @@
 import React from "react";
+import "../components/style/modal.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import { useState } from "react";
@@ -51,8 +52,7 @@ function CreatePost({ closeModal }) {
     formData.append("title", post.title);
     formData.append("content", post.content);
 
-    const apiKey =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1MzU3YWVjYzRkNmYxYmVjODhlMTM5ZiIsImlhdCI6MTY5ODA5MzUwOCwiZXhwIjoxNjk4MTc5OTA4fQ.PAfu40DyvgPtZUwOxZlpu03xiq5Li8Sk9vKP70VVQmk"; // Replace with your API key
+    const apiKey = localStorage.getItem("token");
 
     axios
       .post(
@@ -121,12 +121,12 @@ function CreatePost({ closeModal }) {
                     const data = editor.getData();
                     setPost({ ...post, content: data });
                   }}
-                  onBlur={(event, editor) => {
-                    console.log("Blur.", editor);
-                  }}
-                  onFocus={(event, editor) => {
-                    console.log("Focus.", editor);
-                  }}
+                  // onBlur={(event, editor) => {
+                  //   console.log("Blur.", editor);
+                  // }}
+                  // onFocus={(event, editor) => {
+                  //   console.log("Focus.", editor);
+                  // }}
                 />
               </div>
             </div>
